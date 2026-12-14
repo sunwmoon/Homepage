@@ -1,4 +1,5 @@
-const embedded = new URLSearchParams(location.search).get('embed') === '1' || window.self !== window.top;
+const embedMode = new URLSearchParams(location.search).get('embed');
+const embedded = embedMode === '1' || (window.self !== window.top && embedMode !== 'site');
 if (embedded) {
   document.documentElement.classList.add('embedded');
   document.querySelectorAll('a[href]').forEach(link => {
@@ -41,3 +42,13 @@ document.querySelectorAll('.research-dropdown').forEach(dropdown => {
     if (!dropdown.parentElement.contains(event.target)) dropdown.removeAttribute('open');
   });
 });
+
+// Whole-site Google Sites embed retains the site's own menu during navigation.
+if (embedMode === 'site') {
+  document.querySelectorAll('a[href]').forEach(link => {
+    const url = new URL(link.getAttribute('href'), location.href);
+    if (url.origin === location.origin && url.pathname.includes('/kistacc/') && url.pathname.endsWith('.html')) {
+      url.searchParams.set('embed', 'site'); link.href = url.href;
+    }
+  });
+}
