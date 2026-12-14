@@ -52,3 +52,12 @@ if (embedMode === 'site') {
     }
   });
 }
+
+// Carry the current content revision across all in-site links, including Google Sites.
+const contentRevision = '20261215-menu14-final';
+document.querySelectorAll('a[href]').forEach(link => {
+ const url = new URL(link.getAttribute('href'), location.href);
+ if (url.origin === location.origin && url.pathname.includes('/kistacc/') && url.pathname.endsWith('.html')) {
+   url.searchParams.set('v', contentRevision); link.href = url.href;
+ }
+});
