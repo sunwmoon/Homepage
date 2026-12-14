@@ -24,7 +24,20 @@ if (toggle && navigation) {
       toggle.setAttribute('aria-expanded', 'false');
       toggle.setAttribute('aria-label', 'Open navigation');
       navigation.classList.remove('open');
-      document.querySelectorAll('.more-nav[open]').forEach(item => item.removeAttribute('open'));
+      document.querySelectorAll('.research-dropdown[open]').forEach(item => item.removeAttribute('open'));
     }
   });
 }
+
+// Keep anchored sections visible beneath the sticky header at every menu width.
+const siteHeader = document.querySelector('.site-header');
+if (siteHeader && !embedded && typeof ResizeObserver !== 'undefined') {
+  new ResizeObserver(() => {
+    document.documentElement.style.setProperty('--header-offset', `${siteHeader.getBoundingClientRect().height + 24}px`);
+  }).observe(siteHeader);
+}
+document.querySelectorAll('.research-dropdown').forEach(dropdown => {
+  document.addEventListener('click', event => {
+    if (!dropdown.parentElement.contains(event.target)) dropdown.removeAttribute('open');
+  });
+});
