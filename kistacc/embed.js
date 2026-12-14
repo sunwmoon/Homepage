@@ -1,2 +1,30 @@
-// Explicit embed mode also works when opened outside an iframe.
-if(new URLSearchParams(location.search).get('embed')==='1'||window.self!==window.top){document.documentElement.classList.add('embedded');}
+const embedded = new URLSearchParams(location.search).get('embed') === '1' || window.self !== window.top;
+if (embedded) {
+  document.documentElement.classList.add('embedded');
+  document.querySelectorAll('a[href]').forEach(link => {
+    const href = link.getAttribute('href');
+    if (!href || href.startsWith('#')) return;
+    const url = new URL(href, location.href);
+    if (url.origin === location.origin && url.pathname.includes('/kistacc/') && url.pathname.endsWith('.html')) {
+      url.searchParams.set('embed', '1'); link.href = url.href;
+    }
+  });
+}
+const toggle = document.querySelector('.menu-toggle');
+const navigation = document.querySelector('#site-nav');
+if (toggle && navigation) {
+  toggle.addEventListener('click', () => {
+    const open = toggle.getAttribute('aria-expanded') !== 'true';
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+    navigation.classList.toggle('open', open);
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.setAttribute('aria-label', 'Open navigation');
+      navigation.classList.remove('open');
+      document.querySelectorAll('.more-nav[open]').forEach(item => item.removeAttribute('open'));
+    }
+  });
+}
