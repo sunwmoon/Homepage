@@ -53,8 +53,8 @@ if (picker) {
     $('in').setAttribute('d', `M40 110H${290 - r - 10}`);
     $('pin').setAttribute('transform', `translate(${axisX(e)} 0)`); $('pin-label').textContent = symbol;
     $('reading').innerHTML = back
-      ? `<strong>${name} sends helium back with ${e.toFixed(2)} MeV</strong>The heavier the atom, the more energy the helium keeps. That energy identifies the element. This is Rutherford backscattering (RBS).`
-      : `<strong>${name} is too light to send helium back</strong>It is knocked forward instead, with ${e.toFixed(2)} MeV at 30°. Detecting that recoil is how hydrogen is measured. This is elastic recoil detection (ERD).`;
+      ? `<strong>${name}: helium backscattered at ${e.toFixed(2)} MeV</strong>Helium retains more energy when it scatters from a heavier atom, so the measured energy identifies the element. This is the basis of Rutherford backscattering spectrometry (RBS).`
+      : `<strong>${name}: recoil at ${e.toFixed(2)} MeV</strong>Helium cannot backscatter from an atom lighter than itself. The target atom recoils forward and is detected at 30°. This is the basis of elastic recoil detection (ERD), used to quantify hydrogen isotopes.`;
   };
   ELEMENTS.forEach(([s, name], i) => {
     const b = document.createElement('button'); b.type = 'button'; b.textContent = s; b.setAttribute('aria-label', name);
