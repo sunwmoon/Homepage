@@ -14,9 +14,9 @@ Upload `index.html`, `style.css`, `script.js`, `.nojekyll`, and `assets/` to a d
 
 - Content and links: `index.html`
 - Layout and colors: `style.css`
-- Mobile menu: `script.js`
+- Mobile menu and ion beam panel: `script.js`
 - Profile and accelerator photos: `assets/`
 
-Source information and photographs were taken from the existing public profile at https://sites.google.com/view/kistacc/people/sunwoomoon and the KIST ACC website. Career and education entries preserve its dates; no unverified degree titles, publication counts, or personal project claims have been added. Google Fonts is the only external presentation dependency and has system-font fallbacks. There is no analytics or form backend.
+Source information and photographs were taken from the existing public profile at https://sites.google.com/view/kistacc/people/sunwoomoon and the KIST ACC website. Career and education entries preserve its dates; the doctoral thesis and selected publications were added from KTH DiVA and publisher records (December 2026). Google Fonts is the only external presentation dependency and has system-font fallbacks. There is no analytics or form backend.
 
 After publication, update the link on the name 문선우 in https://sites.google.com/view/kistacc/people to the deployed personal homepage.

@@ -3,69 +3,119 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#123c37">
-  <meta name="description" content="Sunwoo Moon — Senior Researcher at KIST. Academic background, research, career, and contact information in fusion plasma physics and accelerator-based science.">
+  <meta name="description" content="Sunwoo Moon, Senior Researcher at KIST. Plasma-wall interaction, particle detection and ion beam analysis of fusion materials.">
   <meta property="og:title" content="Sunwoo Moon | Researcher at KIST">
-  <meta property="og:description" content="From fusion plasma physics to accelerator-based science. Explore the academic background and research of Sunwoo Moon.">
+  <meta property="og:description" content="Plasma-wall interaction, particle detection and ion beam analysis of fusion materials.">
+  <meta name="theme-color" content="#000060">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sunwmoon.github.io/Homepage/">
+  <meta property="og:image" content="https://sunwmoon.github.io/Homepage/assets/sunwoo-moon.jpg">
   <title>Sunwoo Moon | Researcher at KIST</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=20261215-min14">
-  <script src="script.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=20261224">
+  <script src="script.js?v=20261224" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header class="site-header">
-    <a class="wordmark" href="#home" aria-label="Sunwoo Moon home"><span class="monogram" aria-hidden="true">sm<span>.</span></span><span>SUNWOO MOON</span></a>
-    <button class="menu-toggle" aria-expanded="false" aria-controls="navigation">Menu <span aria-hidden="true">☰</span></button>
+  <header class="site-header"><div class="wrap">
+    <a class="wordmark" href="#home">Sunwoo Moon</a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="navigation">Menu</button>
     <nav id="navigation" aria-label="Main navigation">
-      <a href="#about">About</a><a href="#research">Research</a><a href="#journey">Experience</a><a href="#publications">Publications</a><a class="nav-contact" href="#contact">Get in touch</a>
+      <a href="#research">Research</a><a href="#publications">Publications</a><a href="#journey">Experience</a><a href="#contact">Contact</a>
     </nav>
-  </header>
+  </div></header>
   <main id="main">
-    <section class="hero wrap" id="home" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="line"></span> PLASMA–MATERIAL INTERACTIONS · ION BEAM SCIENCE</p>
-        <h1 id="hero-title">Sunwoo <span>Moon<span class="name-dot">.</span></span></h1>
-        <p class="hero-role">Senior Researcher <span>at</span> KIST</p>
-        <p class="hero-intro">Plasma-wall interaction, particle detection,<br class="desktop-break"> and ion beam materials analysis.</p>
-        <div class="hero-actions"><a class="button primary" href="#research">Explore my research</a><a class="text-link" href="https://scholar.google.com/citations?user=pb29IQgAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar </a></div>
-        <div class="hero-affiliation"><span class="affiliation-mark">KIST</span><p>Accelerator Laboratory<br><span>Advanced Analysis and Data Center</span></p></div>
+    <section class="hero wrap" id="home">
+      <div class="hero-text">
+        <h1>Sunwoo Moon</h1>
+        <p class="role">Senior Researcher, Accelerator Laboratory<br>Korea Institute of Science and Technology (KIST)</p>
+        <p class="intro">I study what fusion plasmas do to the walls around them, and use ion beams to measure what is left in the material.</p>
+        <div class="links"><a href="mailto:swmoon@kist.re.kr">swmoon@kist.re.kr</a><a href="https://scholar.google.com/citations?user=pb29IQgAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a><a href="https://orcid.org/0000-0002-0865-7387" target="_blank" rel="noopener noreferrer">ORCID</a><a href="https://www.linkedin.com/in/sunwoo-moon-82018090/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
       </div>
-      <div class="profile-image">
-        <figure class="profile-photo"><img src="assets/sunwoo-moon.jpg" alt="Portrait of Sunwoo Moon" width="413" height="522" fetchpriority="high"></figure>
+      <figure><img src="assets/sunwoo-moon.jpg" alt="Portrait of Sunwoo Moon" width="413" height="522" fetchpriority="high"></figure>
+    </section>
+
+    <section class="lab" aria-labelledby="lab-title"><div class="wrap">
+      <h2 id="lab-title">How an ion beam tells elements apart</h2>
+      <p class="lab-intro">Fire helium at a surface and watch what comes out. Pick an atom to hit.</p>
+      <div class="lab-grid">
+        <svg viewBox="0 0 520 330" role="img" aria-label="Helium beam hitting the selected atom, with the energy of the detected particle on a scale from 0 to 2 MeV">
+          <defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="context-stroke"/></marker></defs>
+          <text x="40" y="92" font-size="17">He 2.00 MeV</text>
+          <path id="in" d="M40 110H240" stroke="#fff" stroke-width="4" marker-end="url(#arrow)"/>
+          <path id="out" class="hot" stroke-width="4" marker-end="url(#arrow)"/>
+          <circle id="atom" cx="290" cy="110" r="30" fill="#1c2788" stroke="#fff" stroke-width="2.5"/>
+          <text id="atom-label" x="290" y="116" text-anchor="middle" font-size="18" font-weight="600"></text>
+          <text id="out-label" text-anchor="middle" font-size="17" font-weight="600" class="hot"></text>
+          <path d="M40 290H480" stroke="#fff" stroke-width="2"/>
+          <g id="marks"></g>
+          <g id="pin"><path d="M0 254V290" class="hot" stroke-width="5"/><text id="pin-label" y="246" text-anchor="middle" font-size="18" font-weight="600" class="hot"></text></g>
+          <text x="40" y="314" font-size="16">0</text><text x="260" y="314" font-size="16" text-anchor="middle">Detected energy</text><text x="480" y="314" font-size="16" text-anchor="end">2 MeV</text>
+        </svg>
+        <div><div class="picker" role="group" aria-label="Target element"></div><p class="reading" id="reading" aria-live="polite"></p></div>
+      </div>
+      <p class="note">Calculated for a single elastic collision at the surface: helium-4 at 2 MeV, detected at 170° for backscattering and 30° for recoil. Arrow angles are illustrative.</p>
+    </div></section>
+
+    <section class="section wrap split" id="research">
+      <h2>Research</h2>
+      <div class="areas">
+        <div><h3>Fusion materials under ion beams</h3><p>At KIST I analyse plasma-facing materials for fusion with ERD and ToF-ERD, measuring elemental composition, hydrogen content and depth profiles.</p></div>
+        <div><h3>A sharper ToF-ERD spectrometer</h3><p>Our team is building a time-of-flight spectrometer with a gas ionization chamber for the 6 MV Tandetron. It uses 30 MeV iodine ions at a 40° recoil angle to separate light and heavy elements more clearly.</p></div>
+        <div><h3>Plasma-wall interaction</h3><p>My doctoral work at KTH followed how wall material erodes, travels and settles again inside tokamaks, and how much fuel it traps. It drew on experiments at JET, KSTAR, EXTRAP T2R and TOMAS, including the mirror tests for ITER at JET.</p></div>
+        <p>I am part of the Ion Beam Analysis team at the <a href="kistacc/index.html">KIST Accelerator Laboratory</a>.</p>
       </div>
     </section>
-    <section class="about section wrap" id="about">
-      <div class="section-label"><span class="tiny-square"></span> ABOUT ME</div>
-      <div class="about-body"><h2>Particle-material interaction</h2><div class="about-columns"><p>I am a Senior Researcher at the Korea Institute of Science and Technology (KIST), working in the Accelerator Laboratory of the Advanced Analysis and Data Center (AADC).</p><p>My research focuses on the analysis of fusion-facing materials, particle detection, heat load simulation, and quantitative ion beam analysis.</p></div><a class="text-link" href="https://sites.google.com/view/kistacc/" target="_blank" rel="noopener noreferrer">Visit the KIST Accelerator Laboratory </a></div>
+
+    <section class="section wrap split" id="publications">
+      <div><h2>Selected publications</h2><p style="margin-top:14px"><a href="https://scholar.google.com/citations?user=pb29IQgAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Full list on Google Scholar</a></p></div>
+      <div><ol class="pubs">
+        <li><a href="https://doi.org/10.1016/j.nimb.2026.166083">Gas ionization chamber for medium-energy, high-resolution ToF-ERD system at KIST</a><p>J. Kim, <strong>S. Moon</strong>, J. Kim, J. A. Eliades, A. Redondo-Cubero. <em>Nuclear Instruments and Methods in Physics Research B</em> 574, 166083 (2026)</p></li>
+        <li><a href="https://doi.org/10.3390/physics4010004">Application of Ion Beam Analysis in Studies of First Wall Materials in Controlled Fusion Devices</a><p>M. Rubel, A. Widdowson, L. Dittrich, <strong>S. Moon</strong>, A. Weckmann, P. Petersson. <em>Physics</em> 4, 37–50 (2022)</p></li>
+        <li><a href="https://doi.org/10.1088/1402-4896/ac2494">Characterization of neutral particle fluxes from ICWC and ECWC plasmas in the TOMAS facility</a><p><strong>S. Moon</strong>, P. Petersson, P. R. Brunsell, M. Rubel, et al. <em>Physica Scripta</em> 96 (2021)</p></li>
+        <li><a href="https://doi.org/10.1088/1741-4326/abdb92">First mirror erosion–deposition studies in JET using an ITER-like mirror test assembly</a><p>M. Rubel, <strong>S. Moon</strong>, P. Petersson, A. Widdowson, et al. <em>Nuclear Fusion</em> 61, 046022 (2021)</p></li>
+        <li><a href="https://doi.org/10.1088/1402-4896/ab51f4">Fuel inventory and impurity deposition in castellated tungsten tiles in KSTAR: experiment and modelling</a><p><strong>S. Moon</strong>, E. Bang, P. Petersson, D. Matveev, S.-H. Hong, et al. <em>Physica Scripta</em> T171 (2020)</p></li>
+        <li><a href="https://doi.org/10.1016/j.nme.2019.02.009">First mirror test in JET for ITER: Complete overview after three ILW campaigns</a><p><strong>S. Moon</strong>, P. Petersson, M. Rubel, E. Fortuna-Zalesna, et al. <em>Nuclear Materials and Energy</em> 19, 59–66 (2019)</p></li>
+      </ol><details><summary>Five more publications</summary><ol class="pubs">
+        <li><a href="https://doi.org/10.1016/j.fusengdes.2023.113620">Retention of noble and rare isotope gases in plasma-facing components: Experience from the JET tokamak with the ITER-like wall</a><p>With <strong>S. Moon</strong> as co-author. <em>Fusion Engineering and Design</em> (2023)</p></li>
+        <li><a href="https://doi.org/10.1088/1402-4896/ac3b30">Evaluation of tritium retention in plasma facing components during JET tritium operations</a><p>A. Widdowson, et al., with <strong>S. Moon</strong>. <em>Physica Scripta</em> 96 (2021)</p></li>
+        <li><a href="https://doi.org/10.1016/j.fusengdes.2018.03.027">Dust generation in tokamaks: Overview of beryllium and tungsten dust characterisation in JET with the ITER-like wall</a><p>M. Rubel, A. Widdowson, J. Grzonka, E. Fortuna-Zalesna, <strong>S. Moon</strong>, et al. <em>Fusion Engineering and Design</em> 136, 579–586 (2018)</p></li>
+        <li><a href="https://doi.org/10.1088/1402-4896/aa8e27">Metallic mirrors for plasma diagnosis in current and future reactors: tests for ITER and DEMO</a><p>M. Rubel, <strong>S. Moon</strong>, P. Petersson, A. Garcia-Carrasco, et al. <em>Physica Scripta</em> T170 (2017)</p></li>
+        <li><a href="https://doi.org/10.1088/1402-4896/aa8ddf">Fine metal dust particles on the wall probes from JET-ILW</a><p>E. Fortuna-Zaleśna, J. Grzonka, <strong>S. Moon</strong>, M. Rubel, et al. <em>Physica Scripta</em> T170 (2017)</p></li>
+      </ol></details></div>
     </section>
-    <section class="research section" id="research">
-      <div class="wrap"><div class="section-top"><div><p class="section-label"><span class="tiny-square"></span> RESEARCH FOCUS</p><h2>Research areas</h2></div><p class="section-summary">Materials, diagnostics, and simulation<br>for fusion and accelerator research.</p></div>
-        <div class="research-grid">
-          <article class="research-card"><div class="research-visual plasma" aria-hidden="true"><svg viewBox="0 0 300 170" fill="none"><ellipse cx="150" cy="85" rx="92" ry="52"/><ellipse cx="150" cy="85" rx="65" ry="52"/><ellipse cx="150" cy="85" rx="36" ry="52"/><ellipse cx="150" cy="85" rx="92" ry="25"/><path d="M58 85h184M150 33v104"/><ellipse class="accent-orbit" cx="150" cy="85" rx="92" ry="52" transform="rotate(-24 150 85)"/></svg><span>FUSION</span></div><h3>Plasma-wall interaction</h3><p>Analysis of plasma-facing materials for fusion applications, particle detection, and heat load simulation.</p><a href="#contact" class="small-link">Discuss research</a></article>
-          <article class="research-card"><div class="research-visual beam" aria-hidden="true"><svg viewBox="0 0 300 170" fill="none"><path d="M25 85h250M25 68h80l80 34h90M25 102h80l80-34h90"/><ellipse cx="105" cy="85" rx="14" ry="48"/><ellipse cx="185" cy="85" rx="14" ry="48"/><path d="M100 32h10M180 32h10M100 138h10M180 138h10"/><circle cx="235" cy="85" r="4" class="beam-particle"/></svg><span>ACCELERATORS</span></div><h3>Accelerator-based science</h3><p>Current research environment at KIST’s Accelerator Laboratory, home to 6 MV, 2 MV, and 400 kV systems.</p><a href="https://sites.google.com/view/kistacc/facility" class="small-link" target="_blank" rel="noopener noreferrer">Explore the laboratory</a></article>
-          <article class="research-card"><div class="research-visual signals" aria-hidden="true"><svg viewBox="0 0 300 170" fill="none"><path d="M35 30v110h235M35 100h235M35 60h235M85 30v110M135 30v110M185 30v110M235 30v110" class="chart-grid"/><path d="M35 116l32-2 12-7 9-31 8 31 15 5 18-4 15-64 10 63 18 6 11-3 15-18 12 18 32 4 28-1" class="signal"/></svg><span>MATERIALS ANALYSIS</span></div><h3>Ion beam materials analysis</h3><p>Ion beam analysis of thin films and fusion-facing materials, focusing on elemental composition, hydrogen content, and depth profiles.</p><a href="https://scholar.google.com/citations?user=pb29IQgAAAAJ&amp;hl=en" class="small-link" target="_blank" rel="noopener noreferrer">Explore publications</a></article>
-        </div>
+
+    <section class="section wrap split" id="journey">
+      <h2>Experience and education</h2>
+      <div>
+        <div class="group"><h3>Research experience</h3><ol class="cv">
+          <li><span class="date">2024–present</span><div><strong>Senior Researcher</strong><p>Korea Institute of Science and Technology, Seoul</p></div></li>
+          <li><span class="date">2022–2024</span><div><strong>Postdoctoral Researcher</strong><p>ITER, France. Plasma-material interaction</p></div></li>
+          <li><span class="date">2016</span><div><strong>Research Technician</strong><p>Max Planck Institute for Chemical Physics of Solids, Germany</p></div></li>
+          <li><span class="date">2013–2016</span><div><strong>Research Scientist</strong><p>KIST Europe, Germany</p></div></li>
+          <li><span class="date">2011–2013</span><div><strong>Master’s Student Researcher</strong><p>Korea Institute of Science and Technology</p></div></li>
+        </ol></div>
+        <div class="group"><h3>Education</h3><ol class="cv">
+          <li><span class="date">2017–2022</span><div><strong>KTH Royal Institute of Technology, Sweden</strong><p>Fusion Plasma Physics. Doctoral thesis: <a href="https://urn.kb.se/resolve?urn=urn:nbn:se:kth:diva-309720">Impact of erosion and deposition processes on wall materials in tokamaks</a></p></div></li>
+          <li><span class="date">2011–2013</span><div><strong>Korea University</strong><p>Green School, solar cells</p></div></li>
+          <li><span class="date">2003–2011</span><div><strong>Yonsei University</strong><p>Physics</p></div></li>
+        </ol></div>
       </div>
     </section>
-    <section class="journey section wrap" id="journey">
-      <div class="section-top"><div><p class="section-label"><span class="tiny-square"></span> EXPERIENCE &amp; EDUCATION</p><h2>Experience &amp; education</h2></div><p class="section-summary">Research appointments and academic training.</p></div>
-      <div class="journey-columns"><div><h3 class="list-heading">Research experience</h3><ol class="timeline">
-        <li class="current"><span class="date">2024 — PRESENT</span><div><h4>Senior Researcher</h4><p>Korea Institute of Science and Technology</p><small>Seoul, Republic of Korea</small></div></li>
-        <li><span class="date">2022 — 2024</span><div><h4>Postdoctoral Researcher</h4><p>ITER</p><small>France</small></div></li>
-        <li><span class="date">2016</span><div><h4>Research Technician</h4><p>Max Planck Institute for Chemical Physics of Solids</p><small>Germany</small></div></li>
-        <li><span class="date">2013 — 2016</span><div><h4>Research Scientist</h4><p>KIST Europe</p><small>Germany</small></div></li>
-        <li><span class="date">2011 — 2013</span><div><h4>Master’s Student Researcher</h4><p>Korea Institute of Science and Technology</p><small>Republic of Korea</small></div></li>
-      </ol></div><div><h3 class="list-heading">Education</h3><ol class="timeline education">
-        <li><span class="date">2017 — 2022</span><div><h4>KTH Royal Institute of Technology</h4><p>Fusion Plasma Physics</p><small>Sweden</small></div></li>
-        <li><span class="date">2011 — 2013</span><div><h4>Korea University</h4><p>Green School · Solar Cells</p><small>Republic of Korea</small></div></li>
-        <li><span class="date">2003 — 2011</span><div><h4>Yonsei University</h4><p>Physics</p><small>Republic of Korea</small></div></li>
-      </ol></div></div>
+
+    <section class="section wrap split" id="outreach">
+      <h2>Outreach</h2>
+      <ul class="cv" lang="ko">
+        <li><span class="date" lang="en">Interview</span><div><a href="https://www.youtube.com/watch?v=TMGEHAsaq1o" target="_blank" rel="noopener noreferrer">유럽 유랑기 독일 스웨덴 프랑스, ITER 문선우</a><p>독일, 스웨덴, 프랑스에서의 연구 생활 (YouTube)</p></div></li>
+        <li><span class="date" lang="en">Mentoring</span><div><a href="https://kosen.kr/know/mentoring?keyword=%ED%95%B5%EC%9C%B5%ED%95%A9" target="_blank" rel="noopener noreferrer">KOSEN 한인과학기술자네트워크 멘토</a><p>ITER 포닥 지원, 스웨덴 박사과정, 핵융합 분야 상담</p></div></li>
+      </ul>
     </section>
-    <section class="publications section" id="publications"><div class="wrap publication-layout"><div><p class="section-label"><span class="tiny-square"></span> PUBLICATIONS</p><h2>Publications &amp; citation record</h2><p>A complete, up-to-date list of my publications is available on Google Scholar.</p><a class="button primary" href="https://scholar.google.com/citations?user=pb29IQgAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">View Google Scholar </a></div></div></section>
-    <section class="contact section wrap" id="contact"><div><p class="section-label"><span class="tiny-square"></span> CONTACT</p><h2>Research &amp; collaboration</h2><p>For scientific discussions, research inquiries,<br>or collaboration, please get in touch.</p></div><div class="contact-details"><a class="email-link" href="mailto:swmoon@kist.re.kr">swmoon@kist.re.kr</a><p>Accelerator Laboratory · AADC<br>Korea Institute of Science and Technology<br>5, Hwarang-ro 14-gil, Seongbuk-gu<br>Seoul 02792, Republic of Korea</p><div class="contact-links"><a href="https://www.linkedin.com/in/sunwoo-moon-82018090/" target="_blank" rel="noopener noreferrer">LinkedIn </a><a href="https://sites.google.com/view/kistacc/" target="_blank" rel="noopener noreferrer">KIST ACC </a></div></div></section>
+
+    <section class="section wrap split" id="contact">
+      <h2>Contact</h2>
+      <div><a class="email" href="mailto:swmoon@kist.re.kr">swmoon@kist.re.kr</a><p style="margin-top:18px">Accelerator Laboratory, Korea Institute of Science and Technology<br>5, Hwarang-ro 14-gil, Seongbuk-gu, Seoul 02792, Republic of Korea</p></div>
+    </section>
   </main>
-  <footer class="wrap"><a class="footer-name" href="#home">Sunwoo Moon<span>.</span></a><p>Personal academic website · <span id="year">2026</span></p><a href="#home">Back to top</a></footer>
+  <footer><div class="wrap"><span>Sunwoo Moon, <span id="year">2026</span></span><a href="#home">Back to top</a></div></footer>
 </body>
 </html>
