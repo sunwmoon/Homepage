@@ -21,3 +21,15 @@
 /* Compact uppercase primary navigation. */
 #site-nav,#site-nav>a,#site-nav .research-nav>a,#site-nav .research-dropdown summary,#site-nav .research-dropdown a{font-size:14px;text-transform:uppercase;letter-spacing:.65px}#site-nav{gap:8px 22px}
 @media(max-width:600px){#site-nav>a,#site-nav .research-nav>a,#site-nav .research-dropdown summary,#site-nav .research-dropdown a{font-size:14px}}
+
+/* Lab_History photos: equal-width tiles crop the height; hover, tap or focus shows the whole photo. */
+.photo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 24px}
+.photo-tile{position:relative;aspect-ratio:16/9;outline-offset:3px}
+.photo-tile img{width:100%;height:100%;object-fit:cover;object-position:50% var(--focus,50%);display:block}
+.photo-grid figcaption{margin-top:10px;color:#4e6469;font-size:15px}
+.photo-tile:hover,.photo-tile:focus{z-index:5}
+.photo-tile:hover{z-index:6}
+.photo-tile:hover img,.photo-tile:focus img{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:var(--zoom,160%);max-width:none;height:auto;aspect-ratio:var(--ratio);box-shadow:0 12px 40px rgba(0,0,0,.35);pointer-events:none}
+.photo-grid figure:nth-child(3n+1) .photo-tile:is(:hover,:focus) img{left:0;transform:translate(0,-50%)}
+.photo-grid figure:nth-child(3n) .photo-tile:is(:hover,:focus) img{left:auto;right:0;transform:translate(0,-50%)}
+@media(max-width:600px){.photo-grid{gap:16px 8px}.photo-grid figcaption{font-size:13px}.photo-tile:is(:hover,:focus) img{width:calc(var(--zoom,160%) * 1.5)}}
